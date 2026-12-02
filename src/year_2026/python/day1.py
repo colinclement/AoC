@@ -1,6 +1,7 @@
 from pathlib import Path
 import operator as op
-from itertools import compress, accumulate
+from functools import reduce
+from itertools import islice
 
 INPUT_FILE = Path(__file__).parent.parent / 'inputs/day1.txt'
 INP = list(map(int, INPUT_FILE.open().read().splitlines()))
@@ -9,12 +10,10 @@ def top_three(inp, reverse=True):
     count = {}
     for i in inp:
         count[i] = count[i] + 1 if i in count else 1
-    ordered = list(sorted(count, key=lambda i: count[i], reverse=reverse))
-    return ordered[:3]
+    return islice(sorted(count, key=lambda i: count[i], reverse=reverse), 3)
 
 def prod(inp):
-    last_idx = [0 if i<len(inp)-1 else 1 for i in range(len(inp))]
-    return next(compress(accumulate(inp, op.mul), last_idx))
+    return reduce(op.mul, inp)
 
 if __name__ == '__main__':
     test_inp = [57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76]
